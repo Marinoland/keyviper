@@ -1,0 +1,30 @@
+{
+  "scripts": [
+    "abstract-panel.js",
+    "vault.js",
+    "oauth-client.js",
+    "gdrive.js",
+    "mainWindow.js"
+  ],
+  "ui": {
+    "splash": {
+      "image": "assets/keyviper_logo.jpg",
+      "duration": 2500,
+      "backgroundColor": "#0c121e"
+    },
+    "window": {
+      "title": "Key Viper",
+      "width": 900,
+      "height": 700,
+      "status": false,
+      "backgroundColor": "#0c121e",
+      "layout": {
+        "type": "vertical",
+        "children": [
+          "gdrive-panel"
+        ]
+      }
+    },
+    "menus": []
+  }
+}

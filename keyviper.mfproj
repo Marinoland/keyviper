@@ -1,0 +1,23 @@
+{
+  "application": {
+    "domain": "marinoland.com",
+    "name": "Key Viper",
+    "description": "Key Viper is a secure password manager that allows you to store and manage your passwords safely with Google Drive.",
+    "icon": "assets/keyviper_icon.jpg"
+  },
+  "platforms": [
+    "linux",
+    "windows",
+    "android",
+    "web"
+  ],
+  "components": [
+    "crypto",
+    "file",
+    "http",
+    "oauth"
+  ],
+  "includes": [
+    "ui/ui/interface.ui"
+  ]
+}
