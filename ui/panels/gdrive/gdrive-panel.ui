@@ -1,5 +1,9 @@
 {
     "scripts": [
+      "../../services/vault.js",
+      "../../services/oauth-client.js",
+      "../../services/gdrive.js",
+      "../abstract-panel.js",
       "gdrive-panel.js"
     ],
     "ui": {
@@ -49,7 +53,7 @@
                                 "text": "Connect Google Drive",
                                 "clickedText": "Connect Google Drive",
                                 "actions": {
-                                    "click": { "file": "ui/gdrive-panel/gdrive-panel.js", "function": "gdrivePanel.connect()" }
+                                    "click": { "function": "gdrivePanel.connect()" }
                                 }
                             }
                         ]
@@ -75,7 +79,7 @@
                                 "text": "Choose existing vault",
                                 "clickedText": "Choose existing vault",
                                 "actions": {
-                                    "click": { "file": "ui/gdrive-panel/gdrive-panel.js", "function": "gdrivePanel.chooseExisting()" }
+                                    "click": { "function": "gdrivePanel.chooseExisting()" }
                                 }
                             },
                             {
@@ -89,7 +93,7 @@
                                 "text": "Create new vault",
                                 "clickedText": "Create new vault",
                                 "actions": {
-                                    "click": { "file": "ui/gdrive-panel/gdrive-panel.js", "function": "gdrivePanel.createNewVault()" }
+                                    "click": { "function": "gdrivePanel.createNewVault()" }
                                 }
                             },
                             {
@@ -103,7 +107,7 @@
                                 "text": "Open vault",
                                 "clickedText": "Open vault",
                                 "actions": {
-                                    "click": { "file": "ui/gdrive-panel/gdrive-panel.js", "function": "gdrivePanel.openVault()" }
+                                    "click": { "function": "gdrivePanel.openVault()" }
                                 }
                             },
                             {
@@ -117,7 +121,7 @@
                                 "text": "Restore backup",
                                 "clickedText": "Restore backup",
                                 "actions": {
-                                    "click": { "file": "ui/gdrive-panel/gdrive-panel.js", "function": "gdrivePanel.restoreBackup()" }
+                                    "click": { "function": "gdrivePanel.restoreBackup()" }
                                 }
                             },
                             {
@@ -131,7 +135,7 @@
                                 "text": "Sign out",
                                 "clickedText": "Sign out",
                                 "actions": {
-                                    "click": { "file": "ui/gdrive-panel/gdrive-panel.js", "function": "gdrivePanel.signOut()" }
+                                    "click": { "function": "gdrivePanel.signOut()" }
                                 }
                             }
                         ]

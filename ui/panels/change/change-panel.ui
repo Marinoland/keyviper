@@ -1,5 +1,7 @@
 {
     "scripts": [
+      "../../services/vault.js",
+      "../abstract-panel.js",
       "change-panel.js"
     ],
     "ui": {
@@ -36,7 +38,6 @@
                         "autocomplete": "new-password",
                         "actions": {
                             "enter": {
-                                "file": "ui/change-panel/change-panel.js",
                                 "function": "changePanel.applyChangePassword()"
                             }
                         }
@@ -51,7 +52,6 @@
                         "autocomplete": "new-password",
                         "actions": {
                             "enter": {
-                                "file": "ui/change-panel/change-panel.js",
                                 "function": "changePanel.applyChangePassword()"
                             }
                         }
@@ -75,7 +75,7 @@
                                 "text": "Back",
                                 "clickedText": "Back",
                                 "actions": {
-                                    "click": { "file": "ui/change-panel/change-panel.js", "function": "mainWindow.back()" }
+                                    "click": { "function": "mainWindow.back()" }
                                 }
                             },
                             {
@@ -90,7 +90,7 @@
                                 "text": "Update",
                                 "clickedText": "Update",
                                 "actions": {
-                                    "click": { "file": "ui/change-panel/change-panel.js", "function": "changePanel.applyChangePassword()" }
+                                    "click": { "function": "changePanel.applyChangePassword()" }
                                 }
                             }
                         ]

@@ -1,5 +1,7 @@
 {
     "scripts": [
+      "../../services/vault.js",
+      "../abstract-panel.js",
       "entries-panel.js"
     ],
     "ui": {
@@ -37,7 +39,7 @@
                                 "text": "Lock Vault",
                                 "clickedText": "Lock Vault",
                                 "actions": {
-                                    "click": { "file": "ui/entries-panel/entries-panel.js", "function": "mainWindow.back()" }
+                                    "click": { "function": "mainWindow.back()" }
                                 }
                             },
                             {
@@ -52,7 +54,7 @@
                                 "text": "Change Pwd",
                                 "clickedText": "Change Pwd",
                                 "actions": {
-                                    "click": { "file": "ui/change-panel/change-panel.js", "function": "changePanel.beginChangePassword()" }
+                                    "click": { "function": "changePanel.beginChangePassword()" }
                                 }
                             }
                         ]
@@ -81,7 +83,7 @@
                                         "options": ["Add New"],
                                         "selectedIndex": 0,
                                         "actions": {
-                                            "change": { "file": "ui/entries-panel/entries-panel.js", "function": "entriesPanel.onEntrySelectedCompact()" }
+                                            "change": { "function": "entriesPanel.onEntrySelectedCompact()" }
                                         }
                                     }
                                 ]
@@ -103,7 +105,7 @@
                                         "options": ["Add New"],
                                         "selectedIndex": 0,
                                         "actions": {
-                                            "change": { "file": "ui/entries-panel/entries-panel.js", "function": "entriesPanel.onEntrySelectedWide()" }
+                                            "change": { "function": "entriesPanel.onEntrySelectedWide()" }
                                         }
                                     }
                                 ]
@@ -161,7 +163,7 @@
                                                 "text": "Save",
                                                 "clickedText": "Save",
                                                 "actions": {
-                                                    "click": { "file": "ui/entries-panel/entries-panel.js", "function": "entriesPanel.saveEntry()" }
+                                                    "click": { "function": "entriesPanel.saveEntry()" }
                                                 }
                                             },
                                             {
@@ -177,7 +179,7 @@
                                                 "text": "Delete",
                                                 "clickedText": "Delete",
                                                 "actions": {
-                                                    "click": { "file": "ui/entries-panel/entries-panel.js", "function": "entriesPanel.deleteEntry()" }
+                                                    "click": { "function": "entriesPanel.deleteEntry()" }
                                                 }
                                             }
                                         ]

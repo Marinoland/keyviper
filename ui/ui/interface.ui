@@ -1,9 +1,0 @@
-{
-  "includes": [
-    "ui.ui",
-    "../auth-panel/auth-panel.ui",
-    "../entries-panel/entries-panel.ui",
-    "../change-panel/change-panel.ui",
-    "../gdrive-panel/gdrive-panel.ui"
-  ]
-}

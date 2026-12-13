@@ -1,10 +1,12 @@
 {
+  "includes": [
+    "../panels/auth/auth-panel.ui",
+    "../panels/entries/entries-panel.ui",
+    "../panels/change/change-panel.ui",
+    "../panels/gdrive/gdrive-panel.ui"
+  ],
   "scripts": [
-    "abstract-panel.js",
-    "vault.js",
-    "oauth-client.js",
-    "gdrive.js",
-    "mainWindow.js"
+    "main.js"
   ],
   "ui": {
     "splash": {

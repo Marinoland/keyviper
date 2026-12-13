@@ -1,5 +1,9 @@
 {
     "scripts": [
+      "../../services/vault.js",
+      "../../services/oauth-client.js",
+      "../../services/gdrive.js",
+      "../abstract-panel.js",
       "auth-panel.js"
     ],
     "ui": {
@@ -41,7 +45,7 @@
                                 "text": "Edit vault",
                                 "clickedText": "Edit vault",
                                 "actions": {
-                                    "click": { "file": "ui/auth-panel/auth-panel.js", "function": "mainWindow.back()" }
+                                    "click": { "function": "mainWindow.back()" }
                                 }
                             }
                         ]
@@ -66,7 +70,6 @@
                         "password": true,
                         "actions": {
                             "enter": {
-                                "file": "ui/auth-panel/auth-panel.js",
                                 "function": "authPanel.continueVault()"
                             }
                         }
@@ -89,7 +92,7 @@
                                 "text": "Login",
                                 "clickedText": "Login",
                                 "actions": {
-                                    "click": { "file": "ui/auth-panel/auth-panel.js", "function": "authPanel.continueVault()" }
+                                    "click": { "function": "authPanel.continueVault()" }
                                 }
                             }
                         ]
