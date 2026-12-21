@@ -36,21 +36,44 @@ var entriesPanel = new function() {
     return _result;
   }
 
+  this.filterMap = [];
+
+  this.entryQuery = function() {
+    var value = "";
+    try {
+      value = dom.getValue("entry-filter") || "";
+    } catch (error) {
+      return "";
+    }
+    return String(value).replace(/^\s+|\s+$/g, "").toLowerCase();
+  };
+
   this.refresh = function() {
     var file = vault.file;
     var selectors = ["entry-list-compact", "entry-list-wide"];
-    var titles = file.entries.map(function (entry) {
-      return entry.title || "Untitled";
-    });
-    if (file.index >= titles.length) {
-      file.index = titles.length - 1;
+    var query = entriesPanel.entryQuery();
+    var titles = [];
+    var map = [];
+    var selected = 0;
+    var i;
+    var title;
+    if (file.index >= file.entries.length) {
+      file.index = file.entries.length - 1;
     }
     if (file.index < -1) {
       file.index = -1;
     }
+    for (i = 0; i < file.entries.length; i++) {
+      title = file.entries[i].title || "Untitled";
+      if (query && String(title).toLowerCase().indexOf(query) < 0) continue;
+      map.push(i);
+      titles.push(title);
+      if (i === file.index) selected = map.length;
+    }
+    entriesPanel.filterMap = map;
     var options = ["Add New"].concat(titles);
     selectors.forEach(function (controlId) {
-      dom.setOptions(controlId, options, file.index + 1);
+      dom.setOptions(controlId, options, selected);
     });
     if (file.index < 0) {
       entriesPanel.clear();
@@ -58,6 +81,47 @@ var entriesPanel = new function() {
       entriesPanel.showSelected();
     }
     entriesPanel.updateActions();
+    entriesPanel.syncPasswordToggle();
+  };
+
+  this.filterEntries = function() {
+    entriesPanel.refresh();
+  };
+
+  this.copyPassword = function() {
+    var password = dom.getValue("entry-password") || "";
+    if (!password) {
+      api.messageBox("Password", "There is no password to copy.");
+      return;
+    }
+    if (!api.clipboard || typeof api.clipboard.write !== "function") {
+      api.messageBox("Password", "Copy is unavailable.");
+      return;
+    }
+    api.clipboard.write(password).then(function () {
+      api.messageBox("Password", "Password copied.");
+    }, function (error) {
+      var message = error && error.message ? error.message : "Could not copy the password.";
+      api.messageBox("Password", message);
+    });
+  };
+
+  this.syncPasswordToggle = function() {
+    var hidden = true;
+    if (dom.getSecure) {
+      try { hidden = !!dom.getSecure("entry-password"); } catch (error) { hidden = true; }
+    }
+    if (dom.setText) dom.setText("toggle-password", hidden ? "Show" : "Hide");
+  };
+
+  this.togglePassword = function() {
+    var hidden = true;
+    if (!dom.setSecure) return;
+    if (dom.getSecure) {
+      try { hidden = !!dom.getSecure("entry-password"); } catch (error) { hidden = true; }
+    }
+    dom.setSecure("entry-password", !hidden);
+    entriesPanel.syncPasswordToggle();
   };
 
   this.showSelected = function() {
@@ -103,7 +167,9 @@ var entriesPanel = new function() {
 
   this.onEntrySelected = function(controlId) {
     var file = vault.file;
-    var next = Math.max(-1, dom.getSelectedIndex(controlId) - 1);
+    var picked = dom.getSelectedIndex(controlId);
+    var next = picked <= 0 ? -1 : entriesPanel.filterMap[picked - 1];
+    if (typeof next !== "number") next = -1;
     if (next === file.index) {
       return;
     }

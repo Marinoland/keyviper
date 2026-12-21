@@ -46,18 +46,28 @@
                                 "id": "change-password",
                                 "type": "button",
                                 "margin": 10,
-                                "width": 100,
+                                "width": 160,
                                 "backgroundColor": "#0c121e",
                                 "borderStyle": "solid",
                                 "borderColor": "#D3D3D3",
                                 "borderWidth": 1,
-                                "text": "Change Pwd",
-                                "clickedText": "Change Pwd",
+                                "text": "Change Password",
+                                "clickedText": "Change Password",
                                 "actions": {
                                     "click": { "function": "changePanel.beginChangePassword()" }
                                 }
                             }
                         ]
+                    },
+                    {
+                        "id": "entry-filter",
+                        "type": "textField",
+                        "label": "Filter",
+                        "placeholder": "Filter entries",
+                        "value": "",
+                        "actions": {
+                            "input": { "function": "entriesPanel.filterEntries()" }
+                        }
                     },
                     {
                         "id": "entries-content",
@@ -136,6 +146,35 @@
                                         "value": "",
                                         "password": true,
                                         "autocomplete": "new-password"
+                                    },
+                                    {
+                                        "id": "password-actions",
+                                        "type": "group",
+                                        "layout": { "type": "horizontal", "spread": false },
+                                        "children": [
+                                            {
+                                                "id": "copy-password",
+                                                "type": "button",
+                                                "width": 90,
+                                                "margin": 10,
+                                                "text": "Copy",
+                                                "clickedText": "Copy",
+                                                "actions": {
+                                                    "click": { "function": "entriesPanel.copyPassword()" }
+                                                }
+                                            },
+                                            {
+                                                "id": "toggle-password",
+                                                "type": "button",
+                                                "width": 90,
+                                                "margin": 10,
+                                                "text": "Show",
+                                                "clickedText": "Show",
+                                                "actions": {
+                                                    "click": { "function": "entriesPanel.togglePassword()" }
+                                                }
+                                            }
+                                        ]
                                     },
                                     {
                                         "id": "entry-notes",
