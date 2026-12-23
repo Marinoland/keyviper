@@ -11,9 +11,9 @@ var mainWindow = new function() {
       } else {
         var current = this.panel();
         if (current === newPanel) return current;
+        dom.addPanel(newPanel.id);
         if (current)
           dom.removePanel(current.id);
-        dom.addPanel(newPanel.id);
         panelStack.push(newPanel);
         return newPanel;
       }
@@ -27,12 +27,12 @@ var mainWindow = new function() {
       return false;
     }
     var leaving = panelStack.pop();
-    if (leaving && leaving.id) {
-      dom.removePanel(leaving.id);
-    }
     var shown = this.panel();
     if (shown && shown.id) {
       dom.addPanel(shown.id);
+    }
+    if (leaving && leaving.id) {
+      dom.removePanel(leaving.id);
     }
     if (shown && typeof shown.show === "function") {
       shown.show();
