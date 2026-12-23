@@ -4,8 +4,13 @@ var gdrivePanel = new function() {
 
   function showMode() {
     var signedIn = gdrive.isSignedIn();
-    dom.setVisible("gdrive-connect", !signedIn);
-    dom.setVisible("gdrive-signed-in", signedIn);
+    dom.suspendLayout();
+    try {
+      dom.setVisible("gdrive-connect", !signedIn);
+      dom.setVisible("gdrive-signed-in", signedIn);
+    } finally {
+      dom.resumeLayout();
+    }
     dom.setText(
       "gdrive-status",
       signedIn
@@ -16,8 +21,13 @@ var gdrivePanel = new function() {
 
   this.openPanel = function() {
     this.show();
-    dom.setVisible("gdrive-connect", false);
-    dom.setVisible("gdrive-signed-in", false);
+    dom.suspendLayout();
+    try {
+      dom.setVisible("gdrive-connect", false);
+      dom.setVisible("gdrive-signed-in", false);
+    } finally {
+      dom.resumeLayout();
+    }
     dom.setText("gdrive-status", "Loading your Google Drive connection...");
     gdrivePanel.prepare(false);
   };
@@ -82,8 +92,13 @@ var gdrivePanel = new function() {
 
   this.prepare = function(resume) {
     formReady = false;
-    dom.setVisible("gdrive-connect", false);
-    dom.setVisible("gdrive-signed-in", false);
+    dom.suspendLayout();
+    try {
+      dom.setVisible("gdrive-connect", false);
+      dom.setVisible("gdrive-signed-in", false);
+    } finally {
+      dom.resumeLayout();
+    }
     dom.setText("gdrive-status", "Loading your Google Drive connection...");
     gdrive.loadConfig().then(function () {
       if (mainWindow.panel() !== gdrivePanel) return false;
