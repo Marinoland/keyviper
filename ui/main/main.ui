@@ -5,9 +5,6 @@
     "../panels/change/change-panel.ui",
     "../panels/gdrive/gdrive-panel.ui"
   ],
-  "scripts": [
-    "main.js"
-  ],
   "ui": {
     "splash": {
       "image": "assets/keyviper_logo.jpg",

@@ -1,4 +1,6 @@
-var changePanel = new function() {
+var changePanel;
+
+function ChangePanel() {
   abstractPanel.apply(this, ["change-panel"]);
 
   this.beginChangePassword = function() {
@@ -81,4 +83,4 @@ var changePanel = new function() {
       );
     });
   };
-}();
+}

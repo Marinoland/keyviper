@@ -1,11 +1,4 @@
 {
-    "scripts": [
-      "../../services/vault.js",
-      "../../services/oauth-client.js",
-      "../../services/gdrive.js",
-      "../abstract-panel.js",
-      "gdrive-panel.js"
-    ],
     "ui": {
         "controls": {
             "gdrive-panel": {

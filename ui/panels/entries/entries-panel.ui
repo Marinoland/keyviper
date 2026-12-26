@@ -1,9 +1,4 @@
 {
-    "scripts": [
-      "../../services/vault.js",
-      "../abstract-panel.js",
-      "entries-panel.js"
-    ],
     "ui": {
         "controls": {
             "entries-panel": {

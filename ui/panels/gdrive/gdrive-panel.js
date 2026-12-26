@@ -1,4 +1,6 @@
-var gdrivePanel = new function() {
+var gdrivePanel;
+
+function GdrivePanel() {
   abstractPanel.apply(this, ["gdrive-panel"]);
   var formReady = false;
 
@@ -219,6 +221,6 @@ var gdrivePanel = new function() {
       runRestore();
     }
   };
-}();
+}
 
 

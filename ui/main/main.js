@@ -48,7 +48,11 @@ var mainWindow = new function() {
 
 if (typeof api !== "undefined" && typeof api.onReady === "function") {
   api.onReady(function () {
-    if (mainWindow.panel() == null && gdrivePanel) {
+    authPanel = new AuthPanel();
+    changePanel = new ChangePanel();
+    entriesPanel = new EntriesPanel();
+    gdrivePanel = new GdrivePanel();
+    if (mainWindow.panel() == null) {
       mainWindow.panel(gdrivePanel);
       gdrivePanel.prepare(true);
     }

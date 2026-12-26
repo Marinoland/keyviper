@@ -1,4 +1,6 @@
-var authPanel = new function() {
+var authPanel;
+
+function AuthPanel() {
   abstractPanel.apply(this, ["auth-panel"]);
   var mode = "open";
 
@@ -108,4 +110,4 @@ var authPanel = new function() {
       api.messageBox("Vault", "Could not create the vault.\n\n" + error);
     });
   };
-}();
+}

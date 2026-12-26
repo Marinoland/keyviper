@@ -1,5 +1,7 @@
 
-var entriesPanel = new function() {
+var entriesPanel;
+
+function EntriesPanel() {
   abstractPanel.apply(this, ["entries-panel"]);
 
   function entryFromForm() {
@@ -253,4 +255,4 @@ var entriesPanel = new function() {
       api.messageBox("Vault", "Vault locked. Unsaved changes were discarded.");
     }
   };
-}();
+}
